@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Icon } from '../core/icon';
+import { VisitsService } from '../core/visits.service';
 import { NAV_LINKS, PROFILE } from '../data/portfolio.data';
 
 @Component({
@@ -32,7 +33,10 @@ import { NAV_LINKS, PROFILE } from '../data/portfolio.data';
             <a class="icon-btn" [href]="'mailto:' + profile.email" aria-label="Email"><app-icon name="mail" [size]="16" /></a>
           </div>
         </div>
-        <p class="copy">&copy; {{ year }} {{ profile.name }} · Built with Angular 22 &amp; three.js</p>
+        <p class="copy">&copy; {{ year }} {{ profile.name }} · Built with Angular 22 &amp; three.js
+          @if (visits.count(); as n) { · <span class="visits" [attr.aria-label]="n + ' visits'"><span aria-hidden="true">👀</span> {{ n.toLocaleString() }} visits</span> }
+        </p>
+        <p class="note">Visits are counted with Google Analytics.</p>
       </div>
     </footer>
   `,
@@ -57,11 +61,14 @@ import { NAV_LINKS, PROFILE } from '../data/portfolio.data';
     .links a:hover { color: var(--accent); }
     .socials { display: flex; gap: 8px; }
     .copy { margin-top: 26px; text-align: center; font-size: 0.8rem; color: var(--text-3); }
+    .visits { white-space: nowrap; color: var(--text-2); }
+    .note { margin-top: 6px; text-align: center; font-size: 0.7rem; color: var(--text-3); opacity: 0.8; }
     @media (max-width: 600px) { .cta { padding: 26px 22px; } .bottom { flex-direction: column; text-align: center; } .links { justify-content: center; } }
   `,
 })
 export class Footer {
   protected readonly profile = PROFILE;
+  protected readonly visits = inject(VisitsService);
   protected readonly links = NAV_LINKS;
   protected readonly year = new Date().getFullYear();
 }

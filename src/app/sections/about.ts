@@ -79,7 +79,7 @@ const TOTAL_SKILLS = SKILL_CATEGORIES.reduce((n, c) => n + c.skills.length, 0);
   <span class="k">"role"</span>: <span class="s">"{{ profile.role }}"</span>,
   <span class="k">"company"</span>: <span class="s">"{{ profile.company }}"</span>,
   <span class="k">"experience"</span>: {{ '{' }} <span class="k">"total"</span>: <span class="n">3</span>, <span class="k">"professional"</span>: <span class="n">2</span>, <span class="k">"internship"</span>: <span class="n">1</span> {{ '}' }},
-  <span class="k">"location"</span>: <span class="s">"Chennai, India"</span>,
+  <span class="k">"location"</span>: <span class="s">"Perambalur, India"</span>,
   <span class="k">"projects"</span>: <span class="n">{{ projectCount }}</span>,
   <span class="k">"technologies"</span>: <span class="n">{{ skillCount }}</span>,
   <span class="k">"core"</span>: [<span class="s">"Java"</span>, <span class="s">"Spring Boot"</span>, <span class="s">"Hibernate"</span>, <span class="s">"Angular"</span>, <span class="s">"MySQL"</span>, <span class="s">"PHP"</span>],
@@ -285,7 +285,7 @@ export class About implements AfterViewInit, OnDestroy {
       { kind: 'out', text: 'full-stack/  databases/  devops/  ai-assisted/', tone: 'key' },
       { kind: 'gap', text: '' },
       { kind: 'cmd', text: 'date' },
-      { kind: 'out', text: `${this.formatTime()} IST · Chennai, India`, tone: 'muted' },
+      { kind: 'out', text: `${this.formatTime()} IST · Perambalur, India`, tone: 'muted' },
     ];
   }
 
